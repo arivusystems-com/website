@@ -64,8 +64,8 @@ onBeforeUnmount(() => run++)
 </script>
 
 <template>
-  <section id="astra" ref="section" class="relative isolate overflow-hidden px-5 py-20 sm:py-28">
-    <div class="absolute inset-x-4 inset-y-6 -z-10 overflow-hidden rounded-[2.5rem] bg-[#0f1226] noise sm:inset-x-8">
+  <section id="astra" ref="section" class="relative isolate overflow-hidden px-6 py-20 sm:px-10 sm:py-28">
+    <div class="absolute inset-x-2 inset-y-4 -z-10 overflow-hidden rounded-[2rem] bg-[#0f1226] noise sm:inset-x-4 sm:inset-y-6 sm:rounded-[2.5rem]">
       <div class="absolute -left-20 top-0 size-[32rem] rounded-full bg-sales/50 blur-[130px]" style="animation: blob 20s ease-in-out infinite" />
       <div class="absolute -right-20 bottom-0 size-[28rem] rounded-full bg-marketing/40 blur-[130px]" style="animation: blob 24s ease-in-out infinite reverse" />
     </div>

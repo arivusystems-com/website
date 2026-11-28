@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { DEMO_URL } from '../data/apps'
-import { FAQS as faqs } from '../data/faqs'
+import { computed, ref } from 'vue'
+import { CONTACT_URL } from '../data/apps'
+import { FAQS } from '../data/faqs'
 
+// `limit` shows only the first N questions (used on Home, with links to the rest).
+const props = defineProps<{ limit?: number }>()
+const faqs = computed(() => (props.limit ? FAQS.slice(0, props.limit) : FAQS))
 const open = ref<number | null>(0)
 </script>
 
@@ -15,7 +18,7 @@ const open = ref<number | null>(0)
           Frequently <span class="gradient-text">asked.</span>
         </h2>
         <p class="mt-6 max-w-sm text-base text-ink/65 sm:text-lg">Still curious? Talk to someone who knows the product inside out.</p>
-        <a :href="DEMO_URL" class="btn btn-primary mt-8">Talk to us</a>
+        <RouterLink :to="CONTACT_URL" class="btn btn-primary mt-8">Talk to us</RouterLink>
       </div>
 
       <div v-reveal="100" class="space-y-3">

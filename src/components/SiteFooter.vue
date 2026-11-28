@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import ArivuLogo from './ArivuLogo.vue'
-import { DEMO_URL, LOGIN_URL, SITE } from '../data/apps'
+import { CONTACT_URL, LOGIN_URL } from '../data/apps'
 
 const cols = [
-  { title: 'Platform', links: [['Overview', '#platform'], ['One customer record', '#record'], ['Quote to cash', '#flow'], ['Pricing', '#pricing'], ['Astra AI', '#astra']] },
-  { title: 'Resources', links: [['Industries', '#industries'], ['FAQ', '#faq'], ['Blog', SITE.blog], ['Help center', SITE.help]] },
-  { title: 'Company', links: [['Partnerships', SITE.partnerships], ['Contact', DEMO_URL], ['Log in', LOGIN_URL], ['Privacy Policy', SITE.privacy], ['Terms of Service', SITE.terms]] },
+  { title: 'Platform', links: [['Home', '/'], ['Product', '/product'], ['Solutions', '/solutions'], ['Pricing', '/pricing']] },
+  { title: 'Explore', links: [['Partnership', '/partnership'], ['Blog', '/blog'], ['FAQ', '/pricing#faq'], ['Help center', '/help']] },
+  { title: 'Company', links: [['Contact', CONTACT_URL], ['Log in', LOGIN_URL], ['Privacy Policy', '/privacy'], ['Terms of Service', '/terms']] },
 ]
+// internal paths use the router (no full reload); everything else is a normal link
+const isInternal = (href: string) => href.startsWith('/')
 </script>
 
 <template>
@@ -22,7 +24,8 @@ const cols = [
           <div class="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-mute">{{ c.title }}</div>
           <ul class="space-y-2.5">
             <li v-for="l in c.links" :key="l[0]">
-              <a :href="l[1]" class="text-ink/75 transition hover:text-sales">{{ l[0] }}</a>
+              <RouterLink v-if="isInternal(l[1])" :to="l[1]" class="text-ink/75 transition hover:text-sales">{{ l[0] }}</RouterLink>
+              <a v-else :href="l[1]" class="text-ink/75 transition hover:text-sales">{{ l[0] }}</a>
             </li>
           </ul>
         </div>

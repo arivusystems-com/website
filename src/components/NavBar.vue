@@ -1,39 +1,26 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import ArivuLogo from './ArivuLogo.vue'
-import { DEMO_URL, LOGIN_URL, TRIAL_URL } from '../data/apps'
+import { LOGIN_URL, TRIAL_URL } from '../data/apps'
 
+const route = useRoute()
 const progress = ref(0)
 const scrolled = ref(false)
 const open = ref(false)
-const current = ref('')
 
 const links = [
-  { id: 'product', label: 'Product' },
-  { id: 'platform', label: 'Platform' },
-  { id: 'flow', label: 'Quote to cash' },
-  { id: 'pricing', label: 'Pricing' },
-  { id: 'industries', label: 'Industries' },
-  { id: 'astra', label: 'Astra' },
-  { id: 'faq', label: 'FAQ' },
+  { to: '/product', label: 'Product' },
+  { to: '/solutions', label: 'Solutions' },
+  { to: '/partnership', label: 'Partnership' },
+  { to: '/pricing', label: 'Pricing' },
+  { to: '/blog', label: 'Blog' },
 ]
 
 const onScroll = () => {
   const max = document.documentElement.scrollHeight - window.innerHeight
   progress.value = max > 0 ? window.scrollY / max : 0
   scrolled.value = window.scrollY > 24
-
-  // back at the very top: drop any stale #section from the address bar
-  if (window.scrollY < 8 && location.hash) history.replaceState(null, '', location.pathname + location.search)
-
-  // highlight the link whose section currently covers the middle of the viewport (none at the top)
-  const mid = window.innerHeight * 0.45
-  let found = ''
-  for (const l of links) {
-    const r = document.getElementById(l.id)?.getBoundingClientRect()
-    if (r && r.top <= mid && r.bottom > mid) found = l.id
-  }
-  current.value = found
 }
 
 onMounted(() => {
@@ -46,7 +33,18 @@ onBeforeUnmount(() => {
 })
 
 watch(open, (v) => (document.body.style.overflow = v ? 'hidden' : ''))
+// a new page always closes the mobile menu and re-measures the progress bar
+watch(
+  () => route.path,
+  () => {
+    open.value = false
+    requestAnimationFrame(onScroll)
+  },
+)
 const close = () => (open.value = false)
+// a section stays lit on its child pages too (/solutions/retail keeps Solutions active)
+const isActive = (to: string) =>
+  route.name !== 'not-found' && (route.path === to || route.path.startsWith(`${to}/`))
 </script>
 
 <template>
@@ -62,24 +60,24 @@ const close = () => (open.value = false)
         : 'bg-transparent'
     "
   >
-    <nav class="mx-auto flex max-w-6xl items-center justify-between py-3.5" aria-la\bel="Main">
-      <ArivuLogo />
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5" aria-label="Main">
+      <ArivuLogo class="shrink-0" />
 
       <ul class="hidden items-center gap-0.5 lg:flex">
-        <li v-for="l in links" :key="l.id">
-          <a
-            :href="`#${l.id}`"
+        <li v-for="l in links" :key="l.to">
+          <RouterLink
+            :to="l.to"
             class="relative rounded-lg px-3.5 py-2 text-sm font-medium transition"
-            :class="current === l.id ? 'bg-sales/10 text-sales' : 'text-ink/65 hover:bg-ink/5 hover:text-ink'"
-            >{{ l.label }}</a
+            :class="isActive(l.to) ? 'bg-sales/10 text-sales' : 'text-ink/65 hover:bg-ink/5 hover:text-ink'"
+            :aria-current="route.path === l.to ? 'page' : isActive(l.to) ? 'true' : undefined"
+            >{{ l.label }}</RouterLink
           >
         </li>
       </ul>
 
       <div class="flex items-center gap-1.5">
         <a :href="LOGIN_URL" class="hidden rounded-lg px-4 py-2 text-sm font-semibold text-ink/70 transition hover:bg-ink/5 hover:text-ink sm:block">Log in</a>
-        <a :href="DEMO_URL" class="hidden rounded-lg border border-ink/15 bg-white px-4 py-2 text-sm font-semibold transition hover:border-ink/40 xl:block">Get a demo</a>
-        <a :href="TRIAL_URL" class="btn btn-primary !px-5 !py-2.5 text-sm">Start free trial</a>
+        <a :href="TRIAL_URL" class="btn btn-primary !px-5 !py-2.5 text-sm" :class="open ? 'max-lg:!hidden' : ''">Start free trial</a>
         <button
           class="grid size-10 place-items-center rounded-lg transition hover:bg-ink/5 lg:hidden"
           :aria-expanded="open"
@@ -98,15 +96,20 @@ const close = () => (open.value = false)
 
   <!-- mobile menu -->
   <Transition name="menu">
-    <div v-if="open" class="fixed inset-0 z-40 flex flex-col bg-paper/95 px-6 pb-8 pt-28 backdrop-blur-2xl lg:hidden">
+    <div v-if="open" class="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-paper/95 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 backdrop-blur-2xl lg:hidden">
       <ul class="space-y-1">
-        <li v-for="(l, i) in links" :key="l.id" :style="{ animation: `rise .6s ${i * 60}ms cubic-bezier(.2,.8,.2,1) both` }">
-          <a :href="`#${l.id}`" class="block rounded-xl px-3 py-3 font-display text-3xl font-bold" @click="close">{{ l.label }}</a>
+        <li v-for="(l, i) in links" :key="l.to" :style="{ animation: `rise .6s ${i * 60}ms cubic-bezier(.2,.8,.2,1) both` }">
+          <RouterLink
+            :to="l.to"
+            class="block rounded-xl px-3 py-2.5 font-display text-3xl font-bold [@media(max-height:640px)]:text-2xl"
+            :class="isActive(l.to) ? 'text-sales' : ''"
+            @click="close"
+            >{{ l.label }}</RouterLink
+          >
         </li>
       </ul>
-      <div class="mt-auto grid gap-3">
+      <div class="mt-auto grid gap-3 pt-6">
         <a :href="TRIAL_URL" class="btn btn-primary justify-center text-lg">Start free trial</a>
-        <a :href="DEMO_URL" class="btn btn-ghost justify-center text-lg">Get a demo</a>
         <a :href="LOGIN_URL" class="py-2 text-center font-semibold text-ink/60">Log in</a>
       </div>
     </div>

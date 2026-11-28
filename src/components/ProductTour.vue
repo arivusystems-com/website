@@ -96,15 +96,20 @@ const hold = (v: boolean) => {
 
 <template>
   <div ref="root" class="relative" @mouseenter="hold(true)" @mouseleave="hold(false)">
+    <!-- on phones the app window keeps a legible size and scrolls sideways instead of shrinking to a thumbnail -->
     <div
-      ref="wrap"
-      class="w-full rounded-[14px] shadow-[0_40px_90px_-30px_rgba(55,30,140,0.45)] ring-1 ring-ink/10"
-      :style="{ height: H * scale + 'px' }"
+      class="max-sm:-mx-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-8 max-sm:pt-2 max-sm:[scrollbar-width:none]"
+      tabindex="-1"
     >
       <div
-        class="relative flex origin-top-left overflow-hidden rounded-[14px] bg-[#eceef5] font-sans"
-        :style="{ width: W + 'px', height: H + 'px', transform: `scale(${scale})` }"
+        ref="wrap"
+        class="w-full rounded-[14px] shadow-[0_40px_90px_-30px_rgba(55,30,140,0.45)] ring-1 ring-ink/10 max-sm:w-[700px] max-sm:shrink-0"
+        :style="{ height: H * scale + 'px' }"
       >
+        <div
+          class="relative flex origin-top-left overflow-hidden rounded-[14px] bg-[#eceef5] font-sans"
+          :style="{ width: W + 'px', height: H + 'px', transform: `scale(${scale})` }"
+        >
         <!-- icon rail -->
         <nav class="my-1.5 ml-1.5 mr-1.5 flex w-[44px] shrink-0 flex-col items-center rounded-xl py-1.5 text-white/75 shadow-[0_6px_16px_-8px_rgba(42,20,117,0.6)]" :style="{ background: PURPLE }">
           <img src="/logo/Logo_light.svg" alt="" class="mb-1 size-5" />
@@ -173,10 +178,12 @@ const hold = (v: boolean) => {
           </main>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- pager -->
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-2">
+    <p class="-mt-3 mb-3 text-center text-xs text-mute sm:hidden">Swipe the window sideways to see it all</p>
+    <div class="flex flex-wrap items-center justify-center gap-2 sm:mt-7">
       <button
         v-for="(s, i) in screens"
         :key="s.label"

@@ -339,7 +339,7 @@ const tint = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, white
               </span>
             </div>
 
-            <div class="relative min-h-[27rem] p-7 sm:p-9">
+            <div class="relative min-h-[27rem] p-5 sm:p-9">
               <Transition name="fade-slide" mode="out-in">
                 <div :key="current.app">
                   <div class="flex items-center gap-3">
@@ -354,17 +354,17 @@ const tint = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, white
 
                   <!-- Priya, as read from the one shared record -->
                   <div
-                    class="mt-6 flex items-center gap-3 rounded-2xl px-4 py-3"
+                    class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl px-4 py-3"
                     :style="{ background: tint(color, 10), animation: 'rise .6s cubic-bezier(.2,.8,.2,1) both' }"
                   >
                     <span class="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-audit to-marketing text-sm font-extrabold text-white">P</span>
-                    <div class="min-w-0 flex-1">
-                      <div class="font-semibold leading-tight">Priya Raman</div>
+                    <div class="min-w-0 flex-1 basis-32">
+                      <div class="whitespace-nowrap font-semibold leading-tight">Priya Raman</div>
                       <div class="truncate text-xs text-ink/60">{{ current.role }}</div>
                     </div>
                     <span
                       :key="tick"
-                      class="rounded-lg px-2 py-1 text-sm font-semibold tabular-nums"
+                      class="whitespace-nowrap rounded-lg px-2 py-1 text-sm font-semibold tabular-nums"
                       :class="fresh ? 'phone-flash' : ''"
                       :style="{ '--c': color, color: deep(color) }"
                     >{{ phone }}</span>
@@ -374,15 +374,15 @@ const tint = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, white
                     <li
                       v-for="(it, i) in current.items"
                       :key="it.label"
-                      class="flex items-center justify-between gap-4 rounded-2xl border border-ink/8 bg-paper px-5 py-4"
+                      class="flex flex-col gap-1.5 rounded-2xl border border-ink/8 bg-paper px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-4"
                       :style="{ animation: `rise .6s ${(i + 1) * 90}ms cubic-bezier(.2,.8,.2,1) both` }"
                     >
                       <span class="font-medium">{{ it.label }}</span>
-                      <span class="flex items-center gap-2.5 text-right text-sm">
+                      <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-sm sm:justify-end sm:text-right">
                         <span class="text-ink/65">{{ it.value }}</span>
                         <span
                           v-if="it.tag"
-                          class="rounded-full px-2.5 py-1 text-xs font-bold"
+                          class="whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold"
                           :style="{ background: tint(color, 16), color: deep(color), boxShadow: `inset 0 0 0 1px ${tint(color, 38)}` }"
                         >{{ it.tag }}</span>
                       </span>
@@ -392,7 +392,7 @@ const tint = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, white
               </Transition>
             </div>
 
-            <div class="flex items-center gap-2.5 border-t border-ink/10 bg-paper/70 px-7 py-3 text-xs text-ink/60 sm:px-9" aria-live="polite">
+            <div class="flex items-center gap-2.5 border-t border-ink/10 bg-paper/70 px-5 py-3 text-xs text-ink/60 sm:px-9" aria-live="polite">
               <span class="relative grid size-2.5 place-items-center">
                 <span v-if="fresh" class="absolute inset-0 rounded-full bg-emerald-500" style="animation: ping-soft 1.2s ease-out infinite" />
                 <span class="size-2 rounded-full" :class="changed ? 'bg-emerald-500' : 'bg-ink/25'" />

@@ -70,18 +70,9 @@ export const APPS: AppDef[] = [
 
 export const appByKey = (k: AppKey) => APPS.find((a) => a.key === k)!
 
-/**
- * Real destinations, taken from the live site (arivusystems.com).
- * The demo form is the current entry point for new instances, so the trial and the demo
- * both land there. Split them if a self-serve signup URL is added later.
- */
-export const DEMO_URL = 'https://app.arivusystems.com/demo'
-export const TRIAL_URL = DEMO_URL
+/** Real destinations, taken from the live site (arivusystems.com). */
+export const TRIAL_URL = 'https://app.arivusystems.com/start-trial'
 export const LOGIN_URL = 'https://app.arivusystems.com/login'
-export const SITE = {
-  blog: 'https://www.arivusystems.com/blog',
-  help: 'https://www.arivusystems.com/help',
-  partnerships: 'https://www.arivusystems.com/partnerships',
-  privacy: 'https://www.arivusystems.com/privacy',
-  terms: 'https://www.arivusystems.com/terms',
-} as const
+/** There is no demo page. Anything that says "Contact" or "Talk to us" goes to the contact form. */
+export const CONTACT_URL = '/contact'
+export const CONTACT_EMAIL = 'hello@arivusystems.com'

@@ -290,10 +290,10 @@ const showEnd = computed(() => p.value > 0.77)
             <p class="text-balance font-display text-[clamp(1.4rem,3vw,2.2rem)] font-bold leading-tight text-ink">
               Same question. <span class="whitespace-nowrap text-rose-600">4 days</span> <span class="text-ink/35">vs</span> <span class="whitespace-nowrap text-sales">12 seconds.</span>
             </p>
-            <a href="#record" class="group mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ink hover:text-sales">
+            <RouterLink to="/#record" class="group mt-2 inline-flex items-center gap-1 text-sm font-semibold text-ink hover:text-sales">
               See how one record does it
               <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-            </a>
+            </RouterLink>
             <p class="mt-1 text-[0.65rem] text-mute">
               Illustrative example ·
               <button type="button" class="font-medium underline-offset-2 hover:text-ink hover:underline" @click="play">Replay</button>

@@ -189,35 +189,54 @@ body {
   font-weight: 600;
   transition:
     transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s;
+    box-shadow 0.25s,
+    background-color 0.25s,
+    border-color 0.25s;
   will-change: transform;
 }
 .btn:hover {
-  transform: translateY(-3px) scale(1.03);
+  transform: translateY(-2px);
 }
 .btn:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-sales);
+  outline-offset: 3px;
 }
 .btn-primary {
   background: var(--color-ink);
   color: white;
-  box-shadow: 0 10px 30px -10px rgb(26 31 54 / 0.6);
+  box-shadow:
+    0 1px 2px rgb(26 31 54 / 0.2),
+    0 8px 20px -10px rgb(26 31 54 / 0.45);
 }
 .btn-primary:hover {
-  box-shadow: 0 18px 40px -12px rgb(79 70 229 / 0.7);
+  background: #262c4a;
+  box-shadow:
+    0 1px 2px rgb(26 31 54 / 0.2),
+    0 14px 28px -12px rgb(79 70 229 / 0.55);
 }
+/* a single quiet sheen on hover, not a perpetual smudge */
 .btn-primary::after {
   content: '';
   position: absolute;
   inset: 0 auto 0 -60%;
   width: 40%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
   transform: skewX(-20deg);
-  animation: shine 3.2s ease-in-out infinite;
+  opacity: 0;
+}
+.btn-primary:hover::after {
+  opacity: 1;
+  animation: shine 0.8s ease-out 1;
 }
 .btn-ghost {
   background: white;
   border: 1.5px solid rgb(26 31 54 / 0.12);
+}
+.btn-ghost:hover {
+  border-color: rgb(26 31 54 / 0.32);
 }
 .btn-light {
   background: white;

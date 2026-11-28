@@ -15,7 +15,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: 'How much does it cost?',
-    a: 'Pricing is per seat, in ₹, plus the apps you switch on: Admin ₹999 and Standard ₹699 per month, Portal users from ₹199, and apps from ₹149 to ₹499 per month. Annual billing is 10× monthly, so two months are free. Prices exclude GST. Use the price builder above to see your exact total.',
+    a: 'Pricing is per user, in ₹: Admin ₹999, Standard ₹699 and Portal (external) ₹199 per month. Apps are billed per assigned Admin or Standard user, from ₹249 (Helpdesk) to ₹599 (Marketing) per user per month. Learning is a shared pool of learner seats from ₹1,999 a month, and optional add-ons are extra. Nothing is bundled. Annual billing is 10× monthly, so about two months are free. Prices exclude GST. Use the price builder on the Pricing page to see your exact total.',
   },
   {
     q: 'Is there a free trial?',

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { APPS, DEMO_URL, TRIAL_URL } from '../data/apps'
+import { APPS, CONTACT_URL, TRIAL_URL } from '../data/apps'
 import { FOUNDER_LOCK_MONTHS, FOUNDER_SPOTS, TRIAL_DAYS } from '../data/pricing'
 
 const dots = Array.from({ length: FOUNDER_SPOTS }, (_, i) => {
@@ -33,8 +33,8 @@ const dots = Array.from({ length: FOUNDER_SPOTS }, (_, i) => {
         </div>
 
         <div v-reveal="260" class="mt-12 flex flex-wrap items-center justify-center gap-4">
-          <a :href="TRIAL_URL" class="btn btn-light">Start {{ TRIAL_DAYS }}-day trial</a>
-          <a :href="DEMO_URL" class="btn border border-white/25 text-white hover:bg-white/10">Talk to us</a>
+          <a :href="TRIAL_URL" class="btn btn-light">Start free trial</a>
+          <RouterLink :to="CONTACT_URL" class="btn border border-white/25 text-white hover:bg-white/10">Talk to us</RouterLink>
         </div>
 
         <ul v-reveal="320" class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-white/60">
