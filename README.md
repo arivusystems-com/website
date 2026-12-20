@@ -28,7 +28,7 @@ Because the URLs are real paths, the host must serve `index.html` for any unknow
 
 - Canonical host: `https://www.arivusystems.com`
 - `robots.txt` is in `public/`
-- `sitemap.xml` is generated at build from the public routes in `src/data/seo.ts`
+- `sitemap.xml` is in `public/`; keep it in sync with the public routes in `src/data/seo.ts`
 - Page titles, descriptions, canonicals and share tags are applied in `src/seo.ts`
 - Submit `https://www.arivusystems.com/sitemap.xml` in Google Search Console after deploy
 
