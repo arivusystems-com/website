@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { industryByKey } from './data/industries'
+import { applySeo } from './seo'
 
 const SUFFIX = 'Arivu'
 
@@ -109,7 +110,10 @@ export const router = createRouter({
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('./pages/NotFoundPage.vue'),
-      meta: { title: `Page not found | ${SUFFIX}` },
+      meta: {
+        title: `Page not found | ${SUFFIX}`,
+        description: 'This page is not on the Arivu website. The link may be old or mistyped.',
+      },
     },
   ],
   scrollBehavior(to, from, saved) {
@@ -131,19 +135,8 @@ router.beforeEach((to) => {
   to.meta.description = `${ind.name} on Arivu. ${ind.hero.lede}`
 })
 
-const descTag = () => {
-  let el = document.head.querySelector<HTMLMetaElement>('meta[name="description"]')
-  if (!el) {
-    el = document.createElement('meta')
-    el.name = 'description'
-    document.head.appendChild(el)
-  }
-  return el
-}
-
 router.afterEach((to) => {
-  if (typeof to.meta.title === 'string') document.title = to.meta.title
-  if (typeof to.meta.description === 'string') descTag().content = to.meta.description
+  applySeo(to)
 })
 
 declare module 'vue-router' {

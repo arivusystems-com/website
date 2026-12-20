@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/partnerships",
+      "destination": "/partnership",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

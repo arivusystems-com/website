@@ -22,7 +22,15 @@ Routing is `vue-router` (history mode). Routes and page titles live in `src/rout
 | `/pricing` | `PricingPage` | Price builder, FAQ, Founder's Launch |
 | `/blog` | `BlogPage` | Post list from `src/data/posts.ts` |
 
-Because the URLs are real paths, the host must serve `index.html` for any unknown path (an SPA fallback), otherwise a refresh on `/pricing` returns a 404.
+Because the URLs are real paths, the host must serve `index.html` for any unknown path (an SPA fallback), otherwise a refresh on `/pricing` returns a 404. On Vercel that rewrite lives in `vercel.json`.
+
+## SEO
+
+- Canonical host: `https://www.arivusystems.com`
+- `robots.txt` is in `public/`
+- `sitemap.xml` is generated at build from the public routes in `src/data/seo.ts`
+- Page titles, descriptions, canonicals and share tags are applied in `src/seo.ts`
+- Submit `https://www.arivusystems.com/sitemap.xml` in Google Search Console after deploy
 
 ## Where to edit
 
