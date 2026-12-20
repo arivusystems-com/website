@@ -1,48 +1,130 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import PageHero from '../components/PageHero.vue'
-import { CONTACT_URL } from '../data/apps'
-import { POSTS } from '../data/posts'
+import { nextTick, onBeforeUnmount, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
-const posts = computed(() => [...POSTS].sort((a, b) => b.date.localeCompare(a.date)))
-const fmt = (d: string) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+const EMBED_ORIGIN = 'https://app.arivusystems.com'
+const CSS_HREF = `${EMBED_ORIGIN}/embed/headless-blocks.css`
+const SCRIPT_SRC = `${EMBED_ORIGIN}/embed/headless-blog.js`
+const ORG = 'blog_pub_8bd1403310c939b16d289ed6825a5549'
+const PATH_PREFIX = '/blog/'
+
+declare global {
+  interface Window {
+    ArivuHeadlessBlog?: {
+      mount: (config: {
+        org: string
+        target: string
+        apiOrigin: string
+        pathPrefix: string
+        pathname?: string
+      }) => Promise<unknown>
+    }
+  }
+}
+
+const route = useRoute()
+const managedLinks: HTMLLinkElement[] = []
+let loadScriptPromise: Promise<void> | null = null
+
+function ensureStyles() {
+  if (
+    document.querySelector(`link[href="${CSS_HREF}"]`) ||
+    document.querySelector('link[data-arivu-headless-blocks-css]')
+  ) {
+    return
+  }
+
+  const preload = document.createElement('link')
+  preload.rel = 'preload'
+  preload.as = 'style'
+  preload.href = CSS_HREF
+  document.head.appendChild(preload)
+  managedLinks.push(preload)
+
+  const stylesheet = document.createElement('link')
+  stylesheet.rel = 'stylesheet'
+  stylesheet.href = CSS_HREF
+  stylesheet.setAttribute('data-arivu-headless-blocks-css', 'true')
+  document.head.appendChild(stylesheet)
+  managedLinks.push(stylesheet)
+}
+
+function ensureScript() {
+  if (window.ArivuHeadlessBlog?.mount) return Promise.resolve()
+  if (loadScriptPromise) return loadScriptPromise
+
+  loadScriptPromise = new Promise<void>((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[src*="/embed/headless-blog.js"]:not([src*="headless-blog-list"]):not([src*="headless-blog-post"])',
+    )
+    if (existing) {
+      existing.addEventListener('load', () => resolve(), { once: true })
+      existing.addEventListener('error', () => reject(new Error('Failed to load Arivu blog embed')), {
+        once: true,
+      })
+      return
+    }
+
+    const script = document.createElement('script')
+    script.src = SCRIPT_SRC
+    script.async = true
+    script.onload = () => resolve()
+    script.onerror = () => reject(new Error('Failed to load Arivu blog embed'))
+    document.body.appendChild(script)
+  })
+
+  return loadScriptPromise
+}
+
+function mountConfig() {
+  return {
+    org: ORG,
+    target: '#arivu-blog',
+    apiOrigin: EMBED_ORIGIN,
+    pathPrefix: PATH_PREFIX,
+    pathname: route.path,
+  }
+}
+
+async function mountBlog() {
+  const target = document.querySelector('#arivu-blog')
+  if (target) target.innerHTML = ''
+  await nextTick()
+
+  ensureStyles()
+  await ensureScript()
+
+  if (!window.ArivuHeadlessBlog?.mount) {
+    throw new Error('Arivu blog embed failed to initialize')
+  }
+
+  await window.ArivuHeadlessBlog.mount(mountConfig())
+}
+
+onMounted(() => {
+  void mountBlog()
+})
+
+watch(
+  () => route.fullPath,
+  () => {
+    if (!route.path.startsWith('/blog')) return
+    void mountBlog()
+  },
+)
+
+onBeforeUnmount(() => {
+  const target = document.querySelector('#arivu-blog')
+  if (target) target.innerHTML = ''
+  for (const link of managedLinks) link.remove()
+  managedLinks.length = 0
+})
 </script>
 
 <template>
-  <PageHero
-    eyebrow="Blog"
-    title="Notes from"
-    accent="the Arivu team."
-    lede="Product updates, guides for running a connected business, and stories from the teams who use Arivu."
-  />
-
-  <section class="relative px-5 py-16 sm:py-20">
+  <section class="relative px-5 pb-16 pt-28 sm:pb-20 sm:pt-36">
     <div class="mx-auto max-w-6xl">
-      <div v-if="posts.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <a
-          v-for="(p, i) in posts"
-          :key="p.slug"
-          v-reveal="i * 60"
-          :href="p.url"
-          class="group flex flex-col rounded-[2rem] border border-ink/10 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgb(26_31_54/0.45)]"
-        >
-          <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-mute">
-            <span class="text-sales">{{ p.category }}</span>
-            <time :datetime="p.date">{{ fmt(p.date) }}</time>
-          </div>
-          <h2 class="mt-4 font-display text-2xl font-bold leading-tight">{{ p.title }}</h2>
-          <p class="mt-3 flex-1 text-ink/65">{{ p.excerpt }}</p>
-          <span class="mt-6 text-sm font-semibold text-sales">Read article →</span>
-        </a>
-      </div>
-
-      <div v-else v-reveal class="mx-auto max-w-2xl rounded-[2rem] border border-dashed border-ink/20 bg-white/70 px-8 py-14 text-center">
-        <h2 class="font-display text-3xl font-extrabold">New articles are on the way.</h2>
-        <p class="mx-auto mt-3 max-w-md text-ink/65">We are getting the first ones ready. In the meantime, ask us anything directly.</p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <RouterLink :to="CONTACT_URL" class="btn btn-primary">Talk to us</RouterLink>
-        </div>
-      </div>
+      <div id="arivu-blog" />
     </div>
   </section>
 </template>

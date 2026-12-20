@@ -17,6 +17,81 @@
   --color-marketing: #ff4d8d;
   --color-portal: #7cc720;
   --color-learning: #ff6b35;
+
+  /* Arivu product design tokens. Used only inside the product tour (.arivu-app),
+     so its screens can carry the app's own class names unchanged. */
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #6049e7;
+  --color-primary-600: #5037d9;
+  --color-primary-700: #4527a0;
+  --color-primary-800: #3a1f8a;
+  --color-primary-900: #2e1872;
+
+  --color-secondary-50: #eff6ff;
+  --color-secondary-100: #dbeafe;
+  --color-secondary-200: #bfdbfe;
+  --color-secondary-300: #93c5fd;
+  --color-secondary-400: #60a5fa;
+  --color-secondary-500: #3b82f6;
+  --color-secondary-600: #2563eb;
+  --color-secondary-700: #1d4ed8;
+  --color-secondary-800: #1e40af;
+  --color-secondary-900: #1e3a8a;
+
+  --color-success-50: #f0fdf4;
+  --color-success-100: #dcfce7;
+  --color-success-200: #bbf7d0;
+  --color-success-300: #86efac;
+  --color-success-400: #4ade80;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065f46;
+  --color-success-900: #064e3b;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-200: #fde68a;
+  --color-warning-300: #fcd34d;
+  --color-warning-400: #fbbf24;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+  --color-warning-700: #b45309;
+  --color-warning-800: #92400e;
+  --color-warning-900: #78350f;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-200: #fecaca;
+  --color-danger-300: #fca5a5;
+  --color-danger-400: #f87171;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+  --color-danger-700: #b91c1c;
+  --color-danger-800: #991b1b;
+  --color-danger-900: #7f1d1d;
+}
+
+/* The app's neutral scale is its own; scope it to the tour so the site's neutral stays put. */
+.arivu-app {
+  --color-neutral-50: #f9fafb;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-200: #e5e7eb;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-400: #9ca3af;
+  --color-neutral-500: #6b7280;
+  --color-neutral-600: #4b5563;
+  --color-neutral-700: #374151;
+  --color-neutral-800: #1f2937;
+  --color-neutral-900: #111827;
+  --color-neutral-950: #0a0f1a;
+  color: #111827;
+  line-height: 1.5;
+  -webkit-font-smoothing: auto;
 }
 
 html {
@@ -335,13 +410,14 @@ body {
 .scr-enter-active,
 .scr-leave-active {
   transition:
-    opacity 0.35s ease,
-    translate 0.35s ease;
+    opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .scr-enter-from {
   opacity: 0;
-  translate: 0 8px;
+  translate: 0 12px;
 }
 .scr-leave-to {
   opacity: 0;
+  translate: 0 -6px;
 }

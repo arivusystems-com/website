@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { nextTick, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import PageHero from '../components/PageHero.vue'
-import { CONTACT_URL } from '../data/apps'
+import PartnerForm from '../components/PartnerForm.vue'
 
 // Draft copy: built only from what the product does. No programme terms (margins, tiers) are
 // promised here. Add them once the partner programme is defined.
@@ -28,6 +30,31 @@ const reasons = [
   { t: 'Clean separation', d: 'Each customer can have its own database or Kubernetes instance, with roles and field-level permissions on top.' },
   { t: 'Made for local teams', d: 'Available in 13 languages, with a mobile app and offline field audits.' },
 ]
+
+const formOpen = ref(false)
+const formSection = ref<HTMLElement | null>(null)
+const route = useRoute()
+
+async function openForm() {
+  formOpen.value = true
+  await nextTick()
+  formSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function closeForm() {
+  formOpen.value = false
+}
+
+onMounted(() => {
+  if (route.hash === '#become-a-partner') openForm()
+})
+
+watch(
+  () => route.hash,
+  (hash) => {
+    if (hash === '#become-a-partner') openForm()
+  },
+)
 </script>
 
 <template>
@@ -37,7 +64,7 @@ const reasons = [
     accent="Bring Arivu to more businesses."
     lede="Whether you implement, refer or build, partnering with Arivu means helping teams replace a patchwork of tools with one connected platform."
   >
-    <RouterLink :to="CONTACT_URL" class="btn btn-primary">Become a partner</RouterLink>
+    <button type="button" class="btn btn-primary" @click="openForm">Become a partner</button>
   </PageHero>
 
   <section class="relative px-5 py-16 sm:py-20">
@@ -71,7 +98,22 @@ const reasons = [
     <div v-reveal class="mx-auto max-w-6xl rounded-[2.5rem] bg-ink px-6 py-16 text-center text-white sm:px-14">
       <h2 class="font-display text-[clamp(2rem,4.4vw,3.4rem)] font-extrabold leading-[0.95]">Let's talk about <span class="gradient-text">working together.</span></h2>
       <p class="mx-auto mt-5 max-w-xl text-white/65">Tell us about your clients and what you do for them. We'll get back with the best way to work together.</p>
-      <RouterLink :to="CONTACT_URL" class="btn btn-light mt-8">Get in touch</RouterLink>
+      <button type="button" class="btn btn-light mt-8" @click="openForm">Become a partner</button>
+    </div>
+  </section>
+
+  <section
+    v-if="formOpen"
+    id="become-a-partner"
+    ref="formSection"
+    class="relative scroll-mt-24 px-5 pb-24 sm:pb-32"
+    aria-label="Become a partner form"
+  >
+    <div class="mx-auto max-w-3xl">
+      <div class="mb-4 flex justify-end">
+        <button type="button" class="btn btn-ghost" @click="closeForm">Close</button>
+      </div>
+      <PartnerForm />
     </div>
   </section>
 </template>

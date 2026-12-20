@@ -62,7 +62,8 @@ export const router = createRouter({
       },
     },
     {
-      path: '/blog',
+      // optional :slug so the headless embed can serve /blog and /blog/{slug}
+      path: '/blog/:slug?',
       name: 'blog',
       component: () => import('./pages/BlogPage.vue'),
       meta: {

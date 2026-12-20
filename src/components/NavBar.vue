@@ -60,7 +60,7 @@ const isActive = (to: string) =>
         : 'bg-transparent'
     "
   >
-    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5" aria-label="Main">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3.5 xl:px-0" aria-label="Main">
       <ArivuLogo class="shrink-0" />
 
       <ul class="hidden items-center gap-0.5 lg:flex">
